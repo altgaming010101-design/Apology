@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For Aashu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+#container {
+    margin-top: 15vh;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+#message {
+    font-size: 20px;
+    min-height: 100px;
+    margin: 20px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff2e63;
+    color: white;
+}
+
+#no {
+    background: white;
+    color: #ff2e63;
+    position: fixed;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #ff2e63;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <h1>Hey Aashu ❤️</h1>
+    <div id="message"></div>
+
+    <button id="yes">Yes I Forgive You 😌❤️</button>
+</div>
+
+<button id="no">No 😤</button>
+
+<div id="popup">
+    AASHU YOU FORGAVE ME 😭❤️<br><br>
+    I promise to be better.<br>
+    I love you forever 💕
+</div>
+
+<script>
+let text = "Aashu... 🥺 I know I messed up. But you are my happiness, my peace, my favorite person. Please forgive this idiot who loves you too much ❤️";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+let noBtn = document.getElementById("no");
+
+// Set initial position
+noBtn.style.left = "60%";
+noBtn.style.top = "70%";
+
+// Move button safely inside screen
+function moveNoButton() {
+
+    let btnWidth = noBtn.offsetWidth;
+    let btnHeight = noBtn.offsetHeight;
+
+    let maxX = window.innerWidth - btnWidth;
+    let maxY = window.innerHeight - btnHeight;
+
+    let randomX = Math.random() * maxX;
+    let randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+// For PC hover
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// For mobile touch
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+// YES click
+document.getElementById("yes").addEventListener("click", function() {
+    document.getElementById("popup").style.display = "block";
+});
+</script>
+
+</body>
+</html>
